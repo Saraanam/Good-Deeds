@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Good Deeds Rewards (Mini App)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <h1>
+      🌱 Good Deeds
+      <span>Rewards</span>
+    </h1>
+    <div class="subtitle">
+      Do something kind, log it here, and earn coins you can redeem for fun little rewards.  
+      This is a tiny prototype of the bigger idea.
+    </div>
+
+    <div class="stats-bar">
+      <div class="card">
+        <div class="card-title">Your Coins</div>
+        <div class="card-value" id="coinsDisplay">0</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Good Deeds Logged</div>
+        <div class="card-value" id="deedsCount">0</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Coins / Deed</div>
+        <div class="card-value" id="coinsPerDeed">10</div>
+      </div>
+    </div>
+
+    <div class="layout">
+      <!-- LEFT: Add Deed + Deeds List -->
+      <div>
+        <div class="section-title">Add a Good Deed ✨</div>
+        <form id="deedForm">
+          <div>
+            <label for="title">Title</label>
+            <input id="title" type="text" placeholder="Cleaned college garden, taught kids, etc." required />
+          </div>
+
+          <div>
+            <label for="category">Category</label>
+            <select id="category">
+              <option>Environment</option>
+              <option>Education</option>
+              <option>Social Work</option>
+              <option>Animal Care</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="description">What did you do?</label>
+            <textarea
+              id="description"
+              placeholder="Short description of your good deed..."
+            ></textarea>
+            <div class="small-hint">
+              In a real app, you’d also upload photos/videos & location here.
+            </div>
+          </div>
+
+          <button class="btn-primary" type="submit">
+            + Log Good Deed & Earn Coins
+          </button>
+        </form>
+
+        <div style="margin-top: 16px;">
+          <div class="section-title">Your Deeds 📋</div>
+          <div class="deeds-list" id="deedsList">
+            <div style="padding: 10px 12px; font-size: 0.85rem; color: #666;">
+              You haven’t logged anything yet. Start by adding your first good deed!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Coupons / Rewards -->
+      <div>
+        <div class="section-title">Redeem Rewards 🎁</div>
+        <div class="coupons" id="couponsList">
+          <!-- Coupons will be injected here -->
+        </div>
+        <div class="small-hint" style="margin-top: 6px;">
+          In a real app, these would be real partner offers / NGO perks / brand coupons.
+        </div>
+
+        <div style="margin-top: 14px;">
+          <button class="btn-ghost" id="resetBtn">Reset demo data</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
